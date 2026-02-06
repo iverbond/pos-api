@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation API - Point of Sale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .toc {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin: 8px 0;
+        }
+
+        .toc a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: #667eea;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        .method.get {
+            background: #61affe;
+            color: white;
+        }
+
+        .method.post {
+            background: #49cc90;
+            color: white;
+        }
+
+        .method.put {
+            background: #fca130;
+            color: white;
+        }
+
+        .method.delete {
+            background: #f93e3e;
+            color: white;
+        }
+
+        .endpoint-url {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .code-block.json {
+            background: #2d2d2d;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge.required {
+            background: #f93e3e;
+            color: white;
+        }
+
+        .badge.optional {
+            background: #61affe;
+            color: white;
+        }
+
+        .badge.protected {
+            background: #fca130;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+        }
+
+        table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .error-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .param-table {
+            margin: 15px 0;
+        }
+
+        .param-table th {
+            background: #764ba2;
+        }
+
+        .status-code {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .status-code.success {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-code.error {
+            background: #dc3545;
+            color: white;
+        }
+
+        .status-code.client-error {
+            background: #ffc107;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .code-block {
+                font-size: 0.8em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Documentation API</h1>
+            <p>Point of Sale - API REST Laravel avec JWT</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Version 1.0</p>
+        </header>
+
+        <div class="toc">
+            <h2>📋 Table des matières</h2>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#authentication">Authentification</a></li>
+                <li><a href="#endpoints-auth">Endpoints Authentification</a></li>
+                <li><a href="#endpoints-products">Endpoints Produits</a></li>
+                <li><a href="#endpoints-sales">Endpoints Ventes</a></li>
+                <li><a href="#endpoints-sync">Synchronisation</a></li>
+                <li><a href="#response-format">Format de réponse</a></li>
+                <li><a href="#error-codes">Codes d'erreur</a></li>
+            </ul>
+        </div>
+
+        <!-- Introduction -->
+        <div class="section" id="introduction">
+            <h2>🚀 Introduction</h2>
+            <p>Cette API REST permet de gérer un système de point de vente complet avec :</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Authentification JWT sécurisée</li>
+                <li>Gestion des produits</li>
+                <li>Gestion des ventes avec calcul automatique</li>
+                <li>Synchronisation offline-first</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Base URL:</strong> <code>http://localhost:8000/api/v1</code>
+            </div>
+
+            <h3>Prérequis</h3>
+            <ul style="margin-left: 20px;">
+                <li>Token JWT valide pour les routes protégées</li>
+                <li>Headers: <code>Content-Type: application/json</code></li>
+                <li>Headers: <code>Authorization: Bearer {token}</code> (pour routes protégées)</li>
+            </ul>
+        </div>
+
+        <!-- Authentication -->
+        <div class="section" id="authentication">
+            <h2>🔐 Authentification</h2>
+            <p>L'API utilise JWT (JSON Web Tokens) pour l'authentification. Toutes les routes protégées nécessitent un token valide dans le header <code>Authorization</code>.</p>
+
+            <div class="info-box">
+                <strong>Format:</strong> <code>Authorization: Bearer {your-jwt-token}</code>
+            </div>
+
+            <h3>Flux d'authentification</h3>
+            <ol style="margin-left: 20px;">
+                <li>Inscription ou connexion pour obtenir un token</li>
+                <li>Utiliser le token dans le header <code>Authorization</code></li>
+                <li>Le token expire après 60 minutes (configurable)</li>
+                <li>Utiliser <code>/auth/refresh</code> pour obtenir un nouveau token</li>
+            </ol>
+        </div>
+
+        <!-- Auth Endpoints -->
+        <div class="section" id="endpoints-auth">
+            <h2>🔑 Endpoints Authentification</h2>
+
+            <!-- Register -->
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="endpoint-url">/auth/register</span>
+                <span class="badge optional">Public</span>
+
+                <h3>Inscription</h3>
+                <p>Crée un nouveau compte utilisateur et retourne un token JWT.</p>
+
+                <h4>Body Parameters</h4>
+                <table class="param-table">
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>name</td>
+                        <td>string</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Nom complet de l'utilisateur</td>
+                    </tr>
+                    <tr>
+                        <td>email</td>
+                        <td>string (email)</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Email unique</td>
+                    </tr>
+                    <tr>
+                        <td>password</td>
+                        <td>string</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Mot de passe (min 8 caractères)</td>
+                    </tr>
+                    <tr>
+                        <td>password_confirmation</td>
+                        <td>string</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Confirmation du mot de passe</td>
+                    </tr>
+                </table>
+
+                <h4>Exemple de requête</h4>
+                <div class="code-block json">{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "password_confirmation": "password123"
+}</div>
+
+                <h4>Réponse <span class="status-code success">201 Created</span></h4>
+                <div class="code-block json">{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+    "token_type": "bearer",
+    "expires_in": 3600,
+    "user": {
+      "id": "uuid",
+      "name": "John Doe",
+      "email": "john@example.com"
+    }
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+
+                <h4>Erreur <span class="status-code client-error">409 Conflict</span></h4>
+                <div class="error-box">
+                    <strong>Utilisateur existe déjà</strong>
+                </div>
+                <div class="code-block json">{
+  "success": false,
+  "message": "Cet utilisateur existe déjà",
+  "errors": {
+    "email": ["Un utilisateur avec cet email existe déjà dans le système."]
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+            </div>
+
+            <!-- Login -->
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="endpoint-url">/auth/login</span>
+                <span class="badge optional">Public</span>
+
+                <h3>Connexion</h3>
+                <p>Authentifie un utilisateur et retourne un token JWT.</p>
+
+                <h4>Body Parameters</h4>
+                <table class="param-table">
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>email</td>
+                        <td>string (email)</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Email de l'utilisateur</td>
+                    </tr>
+                    <tr>
+                        <td>password</td>
+                        <td>string</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Mot de passe</td>
+                    </tr>
+                </table>
+
+                <h4>Exemple de requête</h4>
+                <div class="code-block json">{
+  "email": "john@example.com",
+  "password": "password123"
+}</div>
+
+                <h4>Réponse <span class="status-code success">200 OK</span></h4>
+                <div class="code-block json">{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+    "token_type": "bearer",
+    "expires_in": 3600,
+    "user": {
+      "id": "uuid",
+      "name": "John Doe",
+      "email": "john@example.com"
+    }
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+            </div>
+
+            <!-- Me -->
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="endpoint-url">/auth/me</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Profil utilisateur</h3>
+                <p>Retourne les informations de l'utilisateur authentifié.</p>
+
+                <h4>Headers</h4>
+                <div class="code-block">Authorization: Bearer {token}</div>
+
+                <h4>Réponse <span class="status-code success">200 OK</span></h4>
+                <div class="code-block json">{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "id": "uuid",
+    "name": "John Doe",
+    "email": "john@example.com"
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+            </div>
+        </div>
+
+        <!-- Products Endpoints -->
+        <div class="section" id="endpoints-products">
+            <h2>📦 Endpoints Produits</h2>
+            <div class="warning-box">
+                <strong>⚠️ Tous les endpoints produits nécessitent une authentification JWT.</strong>
+            </div>
+
+            <!-- List Products -->
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="endpoint-url">/products</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Lister les produits</h3>
+                <p>Retourne une liste paginée des produits de l'utilisateur authentifié.</p>
+
+                <h4>Query Parameters</h4>
+                <table class="param-table">
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>search</td>
+                        <td>string</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Recherche par nom de produit</td>
+                    </tr>
+                    <tr>
+                        <td>per_page</td>
+                        <td>integer</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Nombre d'éléments par page (défaut: 15)</td>
+                    </tr>
+                </table>
+
+                <h4>Réponse <span class="status-code success">200 OK</span></h4>
+                <div class="code-block json">{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "products": [
+      {
+        "id": "uuid",
+        "name": "Produit 1",
+        "price": 29.99,
+        "stock": 100,
+        "sync_at": "2024-01-01T12:00:00+00:00",
+        "created_at": "2024-01-01T10:00:00+00:00",
+        "updated_at": "2024-01-01T12:00:00+00:00"
+      }
+    ],
+    "pagination": {
+      "current_page": 1,
+      "last_page": 5,
+      "per_page": 15,
+      "total": 75
+    }
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+            </div>
+
+            <!-- Create Product -->
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="endpoint-url">/products</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Créer un produit</h3>
+                <p>Crée un nouveau produit pour l'utilisateur authentifié.</p>
+
+                <h4>Body Parameters</h4>
+                <table class="param-table">
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>name</td>
+                        <td>string</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Nom du produit (max 255 caractères)</td>
+                    </tr>
+                    <tr>
+                        <td>price</td>
+                        <td>decimal</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Prix du produit (≥ 0)</td>
+                    </tr>
+                    <tr>
+                        <td>stock</td>
+                        <td>integer</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Stock disponible (≥ 0)</td>
+                    </tr>
+                </table>
+
+                <h4>Exemple de requête</h4>
+                <div class="code-block json">{
+  "name": "Nouveau Produit",
+  "price": 49.99,
+  "stock": 50
+}</div>
+
+                <h4>Réponse <span class="status-code success">201 Created</span></h4>
+                <div class="code-block json">{
+  "success": true,
+  "message": "Produit créé avec succès",
+  "data": {
+    "id": "uuid",
+    "name": "Nouveau Produit",
+    "price": 49.99,
+    "stock": 50,
+    "sync_at": "2024-01-01T12:00:00+00:00",
+    "created_at": "2024-01-01T12:00:00+00:00",
+    "updated_at": "2024-01-01T12:00:00+00:00"
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+            </div>
+
+            <!-- Get Product -->
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="endpoint-url">/products/{id}</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Obtenir un produit</h3>
+                <p>Retourne les détails d'un produit spécifique.</p>
+
+                <h4>Réponse <span class="status-code success">200 OK</span></h4>
+                <div class="code-block json">{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "id": "uuid",
+    "name": "Produit 1",
+    "price": 29.99,
+    "stock": 100,
+    "sync_at": "2024-01-01T12:00:00+00:00",
+    "created_at": "2024-01-01T10:00:00+00:00",
+    "updated_at": "2024-01-01T12:00:00+00:00"
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+            </div>
+
+            <!-- Update Product -->
+            <div class="endpoint">
+                <span class="method put">PUT</span>
+                <span class="endpoint-url">/products/{id}</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Mettre à jour un produit</h3>
+                <p>Met à jour un produit existant. Tous les champs sont optionnels.</p>
+
+                <h4>Body Parameters</h4>
+                <table class="param-table">
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>name</td>
+                        <td>string</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Nom du produit</td>
+                    </tr>
+                    <tr>
+                        <td>price</td>
+                        <td>decimal</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Prix du produit</td>
+                    </tr>
+                    <tr>
+                        <td>stock</td>
+                        <td>integer</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Stock disponible</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Delete Product -->
+            <div class="endpoint">
+                <span class="method delete">DELETE</span>
+                <span class="endpoint-url">/products/{id}</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Supprimer un produit</h3>
+                <p>Supprime un produit (soft delete). Le produit n'est pas définitivement supprimé.</p>
+
+                <div class="info-box">
+                    <strong>Note:</strong> La suppression est un "soft delete". Le produit est marqué comme supprimé mais reste en base de données.
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Endpoints -->
+        <div class="section" id="endpoints-sales">
+            <h2>💰 Endpoints Ventes</h2>
+            <div class="warning-box">
+                <strong>⚠️ Tous les endpoints ventes nécessitent une authentification JWT.</strong>
+            </div>
+
+            <!-- Create Sale -->
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="endpoint-url">/sales</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Créer une vente</h3>
+                <p>Crée une nouvelle vente avec calcul automatique du total et gestion du stock.</p>
+
+                <h4>Body Parameters</h4>
+                <table class="param-table">
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>client_id</td>
+                        <td>string</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Identifiant du client</td>
+                    </tr>
+                    <tr>
+                        <td>status</td>
+                        <td>string</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Statut: draft, completed, cancelled (défaut: draft)</td>
+                    </tr>
+                    <tr>
+                        <td>items</td>
+                        <td>array</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Liste des items de la vente</td>
+                    </tr>
+                    <tr>
+                        <td>items[].product_id</td>
+                        <td>uuid</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>UUID du produit</td>
+                    </tr>
+                    <tr>
+                        <td>items[].quantity</td>
+                        <td>integer</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Quantité (≥ 1)</td>
+                    </tr>
+                </table>
+
+                <h4>Exemple de requête</h4>
+                <div class="code-block json">{
+  "client_id": "CLIENT-001",
+  "status": "completed",
+  "items": [
+    {
+      "product_id": "uuid-product-1",
+      "quantity": 2
+    },
+    {
+      "product_id": "uuid-product-2",
+      "quantity": 1
+    }
+  ]
+}</div>
+
+                <div class="success-box">
+                    <strong>✅ Fonctionnalités automatiques:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Calcul automatique du total</li>
+                        <li>Décrémentation du stock si status = "completed"</li>
+                        <li>Validation de la disponibilité du stock</li>
+                        <li>Transaction DB pour garantir l'intégrité</li>
+                    </ul>
+                </div>
+
+                <h4>Erreur <span class="status-code error">400 Bad Request</span></h4>
+                <div class="code-block json">{
+  "success": false,
+  "message": "Stock insuffisant pour le produit Produit 1. Stock disponible: 5, demandé: 10",
+  "errors": {},
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+            </div>
+
+            <!-- List Sales -->
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="endpoint-url">/sales</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Lister les ventes</h3>
+                <p>Retourne une liste paginée des ventes de l'utilisateur authentifié.</p>
+
+                <h4>Query Parameters</h4>
+                <table class="param-table">
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>status</td>
+                        <td>string</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Filtrer par statut (draft, completed, cancelled)</td>
+                    </tr>
+                    <tr>
+                        <td>client_id</td>
+                        <td>string</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Filtrer par client</td>
+                    </tr>
+                    <tr>
+                        <td>per_page</td>
+                        <td>integer</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Nombre d'éléments par page</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Update Sale -->
+            <div class="endpoint">
+                <span class="method put">PUT</span>
+                <span class="endpoint-url">/sales/{id}</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Mettre à jour une vente</h3>
+                <p>Met à jour une vente existante. Gestion automatique du stock selon le changement de statut.</p>
+
+                <div class="info-box">
+                    <strong>Gestion du stock:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>draft → completed:</strong> Décrémente le stock</li>
+                        <li><strong>completed → draft/cancelled:</strong> Restaure le stock</li>
+                        <li>Modification des items: Restaure l'ancien stock puis décrémente le nouveau</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Delete Sale -->
+            <div class="endpoint">
+                <span class="method delete">DELETE</span>
+                <span class="endpoint-url">/sales/{id}</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Supprimer une vente</h3>
+                <p>Supprime une vente. Si la vente est "completed", le stock est automatiquement restauré.</p>
+            </div>
+        </div>
+
+        <!-- Sync Endpoint -->
+        <div class="section" id="endpoints-sync">
+            <h2>🔄 Synchronisation Offline-First</h2>
+            <div class="info-box">
+                <strong>Principe:</strong> Permet aux clients mobiles/web de fonctionner hors ligne et de synchroniser les données lors de la reconnexion.
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="endpoint-url">/sync</span>
+                <span class="badge protected">Protégé</span>
+
+                <h3>Synchroniser les données</h3>
+                <p>Synchronise les données client avec le serveur. Résout automatiquement les conflits (latest wins).</p>
+
+                <h4>Body Parameters</h4>
+                <table class="param-table">
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>device_id</td>
+                        <td>string</td>
+                        <td><span class="badge required">Oui</td>
+                        <td>Identifiant unique du dispositif</td>
+                    </tr>
+                    <tr>
+                        <td>last_sync_at</td>
+                        <td>ISO-8601</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Date de dernière synchronisation</td>
+                    </tr>
+                    <tr>
+                        <td>data</td>
+                        <td>object</td>
+                        <td><span class="badge required">Oui</span></td>
+                        <td>Données à synchroniser</td>
+                    </tr>
+                    <tr>
+                        <td>data.products</td>
+                        <td>array</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Liste des produits à synchroniser</td>
+                    </tr>
+                    <tr>
+                        <td>data.sales</td>
+                        <td>array</td>
+                        <td><span class="badge optional">Non</span></td>
+                        <td>Liste des ventes à synchroniser</td>
+                    </tr>
+                </table>
+
+                <h4>Exemple de requête</h4>
+                <div class="code-block json">{
+  "device_id": "device-uuid-123",
+  "last_sync_at": "2024-01-01T10:00:00Z",
+  "data": {
+    "products": [
+      {
+        "id": "uuid",
+        "name": "Produit Modifié",
+        "price": 39.99,
+        "stock": 75,
+        "sync_at": "2024-01-01T12:00:00Z"
+      }
+    ],
+    "sales": [
+      {
+        "id": "uuid",
+        "client_id": "CLIENT-001",
+        "status": "completed",
+        "total": 149.97,
+        "sync_at": "2024-01-01T12:00:00Z",
+        "items": [
+          {
+            "product_id": "uuid",
+            "quantity": 2,
+            "price": 49.99
+          }
+        ]
+      }
+    ]
+  }
+}</div>
+
+                <h4>Réponse <span class="status-code success">200 OK</span></h4>
+                <div class="code-block json">{
+  "success": true,
+  "message": "Synchronisation réussie",
+  "data": {
+    "data": {
+      "products": [...],
+      "sales": [...]
+    },
+    "conflicts": [
+      {
+        "id": "uuid",
+        "type": "product",
+        "resolution": "server_wins"
+      }
+    ],
+    "sync_at": "2024-01-01T12:30:00+00:00"
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:30:00+00:00"
+  }
+}</div>
+
+                <div class="success-box">
+                    <strong>✅ Fonctionnalités:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Upsert par UUID:</strong> Crée ou met à jour selon l'UUID</li>
+                        <li><strong>Résolution de conflits:</strong> "Latest wins" basé sur sync_at</li>
+                        <li><strong>Isolation:</strong> Chaque utilisateur synchronise uniquement ses données</li>
+                        <li><strong>Logs:</strong> Enregistrement de chaque synchronisation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Response Format -->
+        <div class="section" id="response-format">
+            <h2>📤 Format de réponse</h2>
+
+            <h3>Succès</h3>
+            <div class="code-block json">{
+  "success": true,
+  "message": "OK",
+  "data": {
+    // Données de la réponse
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+
+            <h3>Erreur</h3>
+            <div class="code-block json">{
+  "success": false,
+  "message": "Error",
+  "errors": {
+    // Détails des erreurs
+  },
+  "meta": {
+    "timestamp": "2024-01-01T12:00:00+00:00"
+  }
+}</div>
+        </div>
+
+        <!-- Error Codes -->
+        <div class="section" id="error-codes">
+            <h2>🚨 Codes d'erreur</h2>
+            <table>
+                <tr>
+                    <th>Code</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="status-code success">200</span></td>
+                    <td>Succès</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code success">201</span></td>
+                    <td>Créé avec succès</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code client-error">400</span></td>
+                    <td>Requête invalide</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code error">401</span></td>
+                    <td>Non authentifié (token manquant ou invalide)</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code error">403</span></td>
+                    <td>Accès interdit</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code error">404</span></td>
+                    <td>Ressource non trouvée</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code client-error">409</span></td>
+                    <td>Conflit (ex: utilisateur existe déjà)</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code client-error">422</span></td>
+                    <td>Erreur de validation</td>
+                </tr>
+                <tr>
+                    <td><span class="status-code error">500</span></td>
+                    <td>Erreur serveur</td>
+                </tr>
+            </table>
+        </div>
+
+        <footer style="text-align: center; padding: 40px 20px; color: #666;">
+            <p>Documentation générée pour API Point of Sale</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Version 1.0 - 2024</p>
+        </footer>
+    </div>
+</body>
+</html>
